@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>VELO DELIVERY MOZ | Entrega Rápida em Nampula</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+      background: #000000;
+      min-height: 100vh;
+      padding-top: 90px;
+      padding-bottom: 40px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.2s ease;
+    }
+
+    body.light-mode {
+      background: #f5f5f5;
+    }
+
+    body.light-mode::before {
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(227,27,35,0.06) 0px, rgba(227,27,35,0.06) 2px, transparent 2px, transparent 10px),
+        radial-gradient(circle at 20% 30%, rgba(227,27,35,0.08) 0%, transparent 50%);
+    }
+
+    body.light-mode .accordion {
+      background: linear-gradient(105deg, #f8f8f8 0%, #ffffff 100%);
+      box-shadow: 0 8px 20px -10px rgba(0,0,0,0.15);
+      color: #1a1a1a;
+    }
+
+    body.light-mode .panel {
+      background: rgba(255,255,255,0.98);
+      border: 1px solid rgba(227,27,35,0.15);
+    }
+
+    body.light-mode .horario-card {
+      background: linear-gradient(135deg, #fff0f0, #ffe0e0);
+      color: #333;
+    }
+
+    body.light-mode .endereco-destaque {
+      background: #2a2a2a;
+      color: #eee;
+    }
+
+    body.light-mode .whatsapp-24h {
+      background: rgba(227,27,35,0.08);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(227,27,35,0.04) 0px, rgba(227,27,35,0.04) 2px, transparent 2px, transparent 10px),
+        radial-gradient(circle at 20% 30%, rgba(227,27,35,0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      animation: floatParticle 16s infinite ease-in-out;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) translateX(0) scale(0.4); opacity: 0; }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.3; }
+      100% { transform: translateY(-20vh) translateX(30px) scale(1.1); opacity: 0; }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, #000000 0%, #1a0000 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      border-bottom: 3px solid #e31b23;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      z-index: 1000;
+    }
+
+    body.light-mode header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header img {
+      max-width: 52px;
+      filter: drop-shadow(0 2px 8px rgba(227,27,35,0.5));
+    }
+
+    header .logo-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, #fff, #ffb3b3);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .theme-toggle, .share-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(227,27,35,0.5);
+      border-radius: 40px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover, .share-btn:hover {
+      background: rgba(227,27,35,0.4);
+      transform: scale(1.02);
+    }
+
+    body.light-mode .theme-toggle, body.light-mode .share-btn {
+      background: rgba(0,0,0,0.1);
+      color: #222;
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      padding: 0 16px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Menu flutuante */
+    .fab-menu {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+    }
+
+    .fab-button {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #e31b23, #b01018);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(227,27,35,0.4);
+      transition: all 0.2s;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+    }
+
+    .fab-button:hover {
+      transform: scale(1.05);
+    }
+
+    .fab-options {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fab-options.show {
+      display: flex;
+    }
+
+    .fab-option {
+      background: #1a1a1a;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+
+    .fab-option:hover {
+      background: #e31b23;
+      transform: translateX(-5px);
+    }
+
+    body.light-mode .fab-option {
+      background: #333;
+      color: white;
+    }
+
+    .accordion {
+      background: linear-gradient(105deg, #ffffff 0%, #fef5f5 100%);
+      cursor: pointer;
+      padding: 18px 20px;
+      width: 100%;
+      border: none;
+      text-align: left;
+      outline: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 28px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.4);
+      transition: all 0.25s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 6px solid #e31b23;
+    }
+
+    .accordion:after {
+      content: '\25BC';
+      font-size: 0.9rem;
+      color: #e31b23;
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .accordion.active:after {
+      transform: rotate(180deg);
+    }
+
+    .panel {
+      padding: 0 18px 18px 18px;
+      display: none;
+      background: rgba(255,255,255,0.97);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 12px 28px -12px rgba(0,0,0,0.2);
+      margin-bottom: 24px;
+      border: 1px solid rgba(227,27,35,0.2);
+      border-top: none;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .clear-btn {
+      background: #666;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      border: none;
+      color: white;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      margin-top: 6px;
+      margin-bottom: 18px;
+      border-radius: 60px;
+      border: 1.5px solid #e0e0e0;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #e31b23;
+      box-shadow: 0 0 0 3px rgba(227,27,35,0.2);
+    }
+
+    .btn {
+      background: linear-gradient(95deg, #e31b23, #b01018);
+      color: white;
+      text-align: center;
+      padding: 12px 18px;
+      border-radius: 60px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid white;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .resultado {
+      background: #faf0f0;
+      padding: 12px 16px;
+      border-radius: 40px;
+      margin: 16px 0;
+      font-weight: 700;
+      color: #b01018;
+      text-align: center;
+      border-left: 4px solid #e31b23;
+    }
+
+    .horario-card {
+      background: linear-gradient(135deg, #2a0000, #1a0000);
+      border-radius: 24px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      border: 1px solid rgba(227,27,35,0.3);
+      color: #ffd4d4;
+    }
+
+    .horario-card span {
+      color: #e31b23;
+      font-weight: bold;
+    }
+
+    .endereco-destaque {
+      background: #1a1a1a;
+      color: white;
+      border-radius: 28px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      border-left: 4px solid #e31b23;
+    }
+
+    .whatsapp-24h {
+      background: rgba(227,27,35,0.15);
+      border-left: 3px solid #25D366;
+      padding: 8px 12px;
+      border-radius: 16px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a1a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      z-index: 1000;
+      animation: fadeInUp 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border-left: 4px solid #e31b23;
+    }
+
+    body.light-mode .toast {
+      background: #333;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      body { padding-top: 85px; }
+      .theme-toggle span, .share-btn span { display: none; }
+      .header-actions { gap: 5px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg-animation" id="particleContainer"></div>
+
+<header>
+  <div class="header-left">
+    <img src="https://i.ibb.co/MyQt5PKN/logo.png" alt="Logo" onerror="this.src='https://placehold.co/60x60?text=V'">
+    <div class="logo-text">VELO DELIVERY MOZ ⚡ NAMPULA</div>
+  </div>
+  <div class="header-actions">
+    <button class="share-btn" id="shareBtn">📤 <span>Partilhar</span></button>
+    <button class="theme-toggle" id="themeToggleBtn">🌙 <span>Escuro</span></button>
+  </div>
+</header>
+
+<div class="container">
+  <button class="accordion">🏢 Sobre a VELO DELIVERY</button>
+  <div class="panel">
+    <p style="margin-top: 16px;"><span class="badge-red" style="background:#e31b23; padding:2px 12px; border-radius:40px; color:white;">⚡ Missão</span> Entregas rápidas, gestão inteligente de frotas e mototáxi confiável.</p>
+    <div class="horario-card">
+      🕘 <strong>HORÁRIO</strong><br><br>
+      <span>📅 Segunda a Sexta:</span> 7h às 12h e 14h às 17h<br>
+      <span>📞 WhatsApp:</span> 24h<br>
+      <span>🚚 Delivery:</span> 7h às 19h
+    </div>
+    <div class="endereco-destaque">🏢 Bairro de Marrere, em frente ao Hospital Geral de Marrere, Nampula.</div>
+  </div>
+
+  <button class="accordion">🚀 Serviços Premium</button>
+  <div class="panel">
+    <ul><li>📦 Delivery Express (7h-19h)</li><li>🏍️ Gestão de Motos (sem horário fixo)</li><li>🛵 Moto-Táxi (6h-22h)</li></ul>
+    <div class="horario-card">🏍️ Gestão de Motos: <strong>Sem horário fixo</strong> – atendimento personalizado</div>
+  </div>
+
+  <button class="accordion">📦 Pedido de Delivery</button>
+  <div class="panel">
+    <div class="horario-card" style="margin-bottom:16px;">⏰ Delivery: 7h às 19h (todos os dias)</div>
+    <div class="form-row"><label>🟢 Seu Nome</label><button class="clear-btn" onclick="clearDeliveryForm()">🗑️ Limpar</button></div>
+    <input type="text" id="nome" placeholder="Digite seu nome completo">
+    <label>📍 Origem</label><input type="text" id="origem" placeholder="Bairro, rua">
+    <label>🎯 Destino</label><input type="text" id="destino" placeholder="Local exato">
+    <label>📏 Distância (km)</label><input type="number" id="distancia" step="0.1" placeholder="Ex: 4.2">
+    <button class="btn" id="calcularBtn" onclick="calcularPrecoComLoading()">🔢 Calcular Preço</button>
+    <div class="resultado" id="resultado">💰 Aguarde o cálculo...</div>
+    <button class="btn" id="enviarPedidoBtn" onclick="enviarPedidoWhats()">📲 Enviar Pedido</button>
+    <div class="whatsapp-24h">💬 WhatsApp 24h — Atendimento imediato</div>
+  </div>
+
+  <button class="accordion">🛵 Candidate-se – Mototaxista</button>
+  <div class="panel">
+    <div style="background:#111; color:white; border-radius:28px; padding:12px; margin-bottom:16px;">
+      📋 REQUISITOS: +22 anos, B.I, declaração residência, casa própria/familiar
+    </div>
+    <label>👤 Nome</label><input type="text" id="candNome">
+    <label>📞 Telefone</label><input type="tel" id="candTel" placeholder="84 123 4567">
+    <label>📎 Documentos</label><input type="file" id="candDocs" multiple accept="image/*,application/pdf">
+    <label>🏡 Casa própria?</label><select id="candCasa"><option>Sim</option><option>Familiar</option><option>Não</option></select>
+    <label>🛵 Experiência?</label><select id="candExp"><option>Sim, +1 ano</option><option>Sim, -1 ano</option><option>Não, disponível</option></select>
+    <label>🎂 Idade</label><input type="number" id="candIdade">
+    <button class="btn" onclick="enviarCandidatura()">📤 Enviar Candidatura</button>
+  </div>
+
+  <button class="accordion">📞 Contacto & Horário</button>
+  <div class="panel">
+    <ul style="list-style:none;"><li>📱 WhatsApp: <a href="tel:875725569">+258 87 572 5569</a></li><li>📧 Email: velodeliverymoz@gmail.com</li></ul>
+    <div class="horario-card">📅 Segunda a Sexta: 7h-12h / 14h-17h<br>📞 WhatsApp: 24h<br>🚚 Delivery: 7h-19h<br>🏍️ Gestão Motos: Sem horário fixo</div>
+    <div class="endereco-destaque">🏢 Marrere, em frente ao Hospital Geral de Marrere</div>
+  </div>
+</div>
+
+<div class="fab-menu">
+  <button class="fab-button" id="fabBtn">☰</button>
+  <div class="fab-options" id="fabOptions">
+    <a href="#" class="fab-option" data-section="0">🏢 Sobre</a>
+    <a href="#" class="fab-option" data-section="1">🚀 Serviços</a>
+    <a href="#" class="fab-option" data-section="2">📦 Delivery</a>
+    <a href="#" class="fab-option" data-section="3">🛵 Candidatura</a>
+    <a href="#" class="fab-option" data-section="4">📞 Contactos</a>
+  </div>
+</div>
+
+<script>
+  // ========== TOAST ==========
+  function showToast(message, isError = false) {
+    const existing = document.querySelector('.toast');
+    if(existing) existing.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.style.background = isError ? '#8b0000' : '#1a1a1a';
+    toast.innerHTML = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // ========== SALVAR/CARREGAR DADOS LOCALMENTE ==========
+  function loadSavedData() {
+    const savedNome = localStorage.getItem('velo_nome');
+    if(savedNome) document.getElementById('nome').value = savedNome;
+    const savedOrigem = localStorage.getItem('velo_origem');
+    if(savedOrigem) document.getElementById('origem').value = savedOrigem;
+    const savedDestino = localStorage.getItem('velo_destino');
+    if(savedDestino) document.getElementById('destino').value = savedDestino;
+  }
+  function saveDeliveryData() {
+    localStorage.setItem('velo_nome', document.getElementById('nome').value);
+    localStorage.setItem('velo_origem', document.getElementById('origem').value);
+    localStorage.setItem('velo_destino', document.getElementById('destino').value);
+  }
+  function clearDeliveryForm() {
+    document.getElementById('nome').value = '';
+    document.getElementById('origem').value = '';
+    document.getElementById('destino').value = '';
+    document.getElementById('distancia').value = '';
+    document.getElementById('resultado').innerHTML = '💰 Aguarde o cálculo...';
+    localStorage.removeItem('velo_nome');
+    localStorage.removeItem('velo_origem');
+    localStorage.removeItem('velo_destino');
+    showToast('🗑️ Formulário limpo!');
+  }
+
+  let lastDistance = 0, lastPrice = 0;
+
+  // ========== VALIDAÇÃO DE HORÁRIO DELIVERY ==========
+  function isDeliveryTimeValid() {
+    const now = new Date();
+    const hour = now.getHours();
+    return hour >= 7 && hour < 19;
+  }
+
+  // ========== CALCULAR COM LOADING ==========
+  async function calcularPrecoComLoading() {
+    const btn = document.getElementById('calcularBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<div class="spinner"></div> Calculando...';
+    btn.disabled = true;
+    await new Promise(r => setTimeout(r, 500));
+    calcularPreco();
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  }
+
+  function calcularPreco() {
+    const distancia = parseFloat(document.getElementById('distancia').value);
+    if(isNaN(distancia) || distancia <= 0) {
+      document.getElementById('resultado').innerHTML = '⚠️ Insira uma distância válida';
+      showToast('⚠️ Distância inválida!', true);
+      return;
+    }
+    lastDistance = distancia;
+    const porcoes = Math.ceil(distancia / 2.5);
+    lastPrice = porcoes * 50;
+    document.getElementById('resultado').innerHTML = `📏 ${distancia.toFixed(2)} km | 💲 Preço: ${lastPrice} MT`;
+    showToast(`✅ Preço calculado: ${lastPrice} MT`);
+  }
+
+  function enviarPedidoWhats() {
+    if(!isDeliveryTimeValid()) {
+      showToast('⏰ O delivery funciona das 7h às 19h. Seu pedido será atendido amanhã!', true);
+      if(!confirm('Fora do horário de delivery. Deseja agendar para amanhã?')) return;
+    }
+    const nome = document.getElementById('nome').value.trim();
+    const origem = document.getElementById('origem').value.trim();
+    const destino = document.getElementById('destino').value.trim();
+    if(!nome || !origem || !destino) {
+      showToast('❌ Preencha Nome, Origem e Destino!', true);
+      return;
+    }
+    if(lastDistance <= 0 || lastPrice <= 0) {
+      showToast('⚠️ Calcule o preço primeiro!', true);
+      return;
+    }
+    saveDeliveryData();
+    const msg = `🚀 *PEDIDO VELO DELIVERY*%0A👤 ${nome}%0A📍 Origem: ${origem}%0A📍 Destino: ${destino}%0A📏 ${lastDistance.toFixed(2)} km%0A💰 ${lastPrice} MT`;
+    window.open(`https://wa.me/258875725569?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast('📨 Pedido enviado! Redirecionando para WhatsApp...');
+  }
+
+  // ========== MÁSCARA TELEFONE ==========
+  function mascaraTelefone(input) {
+    let v = input.value.replace(/\D/g, '');
+    if(v.length <= 2) input.value = v;
+    else if(v.length <= 5) input.value = v.replace(/(\d{2})(\d+)/, '$1 $2');
+    else if(v.length <= 8) input.value = v.replace(/(\d{2})(\d{3})(\d+)/, '$1 $2 $3');
+    else input.value = v.replace(/(\d{2})(\d{3})(\d{4})/, '$1 $2 $3');
+  }
+  const telInput = document.getElementById('candTel');
+  if(telInput) telInput.addEventListener('input', function() { mascaraTelefone(this); });
+
+  function enviarCandidatura() {
+    const nome = document.getElementById('candNome').value.trim();
+    const telefone = document.getElementById('candTel').value.trim();
+    const casa = document.getElementById('candCasa').value;
+    const exp = document.getElementById('candExp').value;
+    const idade = parseInt(document.getElementById('candIdade').value);
+    const docs = document.getElementById('candDocs').files;
+    if(!nome || !telefone || !casa || !exp || isNaN(idade)) {
+      showToast('❌ Preencha todos os campos!', true);
+      return;
+    }
+    if(idade < 22) { showToast('🚫 Idade mínima: 22 anos!', true); return; }
+    if(docs.length === 0) { showToast('📎 Anexe os documentos!', true); return; }
+    const msg = `🛵 *CANDIDATURA*%0A👤 ${nome}%0A📞 ${telefone}%0A🏠 ${casa}%0A🛵 ${exp}%0A🎂 ${idade} anos`;
+    window.open(`https://wa.me/258875725569?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast('📨 Candidatura enviada com sucesso!');
+  }
+
+  // ========== MENU FLUTUANTE ==========
+  const fabBtn = document.getElementById('fabBtn');
+  const fabOptions = document.getElementById('fabOptions');
+  fabBtn.addEventListener('click', () => fabOptions.classList.toggle('show'));
+  document.querySelectorAll('.fab-option').forEach((opt, idx) => {
+    opt.addEventListener('click', (e) => {
+      e.preventDefault();
+      const accordions = document.getElementsByClassName('accordion');
+      if(accordions[idx]) accordions[idx].click();
+      fabOptions.classList.remove('show');
+      accordions[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ========== COMPARTILHAR ==========
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    if(navigator.share) navigator.share({ title: 'VELO DELIVERY MOZ', text: 'Entregas rápidas em Nampula!', url: window.location.href });
+    else {
+      navigator.clipboard.writeText(window.location.href);
+      showToast('🔗 Link copiado! Compartilhe com amigos.');
+    }
+  });
+
+  // ========== MODO ESCURO/CLARO ==========
+  function initTheme() {
+    const saved = localStorage.getItem('veloTheme');
+    const btn = document.getElementById('themeToggleBtn');
+    if(saved === 'light') {
+      document.body.classList.add('light-mode');
+      btn.innerHTML = '☀️ <span>Claro</span>';
+    } else {
+      document.body.classList.remove('light-mode');
+      btn.innerHTML = '🌙 <span>Escuro</span>';
+    }
+  }
+  function toggleTheme() {
+    const btn = document.getElementById('themeToggleBtn');
+    if(document.body.classList.contains('light-mode')) {
+      document.body.classList.remove('light-mode');
+      localStorage.setItem('veloTheme', 'dark');
+      btn.innerHTML = '🌙 <span>Escuro</span>';
+    } else {
+      document.body.classList.add('light-mode');
+      localStorage.setItem('veloTheme', 'light');
+      btn.innerHTML = '☀️ <span>Claro</span>';
+    }
+  }
+  document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+
+  // ========== ACCORDION ==========
+  const acc = document.getElementsByClassName('accordion');
+  for(let i = 0; i < acc.length; i++) {
+    acc[i].addEventListener('click', function() {
+      this.classList.toggle('active');
+      const panel = this.nextElementSibling;
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    });
+  }
+
+  // ========== PARTÍCULAS ==========
+  function criarParticulas() {
+    const container = document.getElementById('particleContainer');
+    for(let i = 0; i < 50; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.style.width = `${Math.random() * 12 + 2}px`;
+      p.style.height = p.style.width;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.animationDuration = `${Math.random() * 18 + 7}s`;
+      p.style.animationDelay = `${Math.random() * 10}s`;
+      const r = Math.random();
+      if(r < 0.6) p.style.background = `rgba(227,27,35,${Math.random() * 0.4 + 0.1})`;
+      else if(r < 0.8) p.style.background = `rgba(255,255,255,${Math.random() * 0.3})`;
+      else p.style.background = `rgba(0,0,0,${Math.random() * 0.3 + 0.1})`;
+      container.appendChild(p);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    criarParticulas();
+    loadSavedData();
+    document.getElementById('resultado').innerHTML = '💡 Insira km e clique em Calcular';
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('change', () => { if(el.id === 'nome' || el.id === 'origem' || el.id === 'destino') saveDeliveryData(); });
+    });
+    setInterval(() => {
+      const valid = isDeliveryTimeValid();
+      const btn = document.getElementById('enviarPedidoBtn');
+      if(btn && !valid) btn.style.opacity = '0.7';
+      else if(btn) btn.style.opacity = '1';
+    }, 60000);
+  });
+</script>
+</body>
+</html>
